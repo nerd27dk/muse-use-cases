@@ -5,7 +5,7 @@ step, no redeploy of the static site.
 
 ```
 botdirectory.ai API ────────────────┐
-muse.ai field guide (bundled, 185) ─┼─→ sync (cron, every 6h) ─→ KV ─→ GET /api/use-cases ─→ use-cases.html
+muse.ai field guide (bundled, 588) ─┼─→ sync (cron, every 6h) ─→ KV ─→ GET /api/use-cases ─→ use-cases.html
 musecases.netlify.app feed ─────────┤
 Exa search (optional, key-gated) ───┘
 ```
@@ -16,12 +16,27 @@ Live: `https://everyai-use-cases.everyai-com.workers.dev`
 
 | Endpoint | What it returns |
 | --- | --- |
-| `GET /api/use-cases` | The merged library: `{ version, refreshedAt, agent, counts, cases[] }` |
-| `GET /api/status` | Last sync result — when it ran, counts, per-source outcome |
-| `POST /api/refresh` | Force a sync now. Requires `Authorization: Bearer <REFRESH_TOKEN>` |
-| `GET /muse/capabilities.md` | **Capability pack** — the playbook you hand to a Muse agent |
-| `GET /muse/capabilities.json` | Same pack, structured for programmatic use |
-| `GET /muse/setup.txt` | The short prompt that points a Muse at the pack |
+| `GET /` | index of the endpoints below |
+| `GET /api/use-cases` | the merged library: `{ version, refreshedAt, agent, counts, cases[] }` |
+| `GET /api/status` | last sync result — when it ran, counts, per-source outcome |
+| `POST /api/refresh` | force a sync now — needs `REFRESH_TOKEN` |
+| `GET /muse/capabilities.md` | the capability pack (markdown) |
+| `GET /muse/capabilities.json` | the pack, structured |
+| `GET /muse/setup.txt` | the paste-into-Muse prompt |
+| `GET /muse/chief-of-staff.txt` | the onboarding prompt |
+| `GET /muse/prompts.json` | every prompt in the pack, structured: `{ ok, prompts[] }` |
+| `POST /mcp` | MCP Streamable HTTP: tools + the capability pack as a resource |
+| `POST /api/submissions` | submit a case (rate-limited, reviewed) |
+| `GET /api/submissions?status=pending` | review queue — needs `REFRESH_TOKEN` |
+| `POST /api/submissions/:id/approve` | publish a submitted case — needs `REFRESH_TOKEN` |
+| `POST /api/submissions/:id/reject` | refuse it — needs `REFRESH_TOKEN` |
+| `GET /api/discord/messages` | Discord messages for the feed (`channel_id`, `limit`; default channel when omitted) |
+| `GET /api/discord/status` | Discord sync state |
+| `POST /api/discord/backfill` | backfill Discord history — needs `REFRESH_TOKEN` |
+| `POST /api/jev-ask` | GLM chat over the Jev directory; answers `500 jev ask not configured` until Workers AI is bound |
+
+Every route above was checked against the deployment. The last five rows (`/mcp`, the three `/api/discord/*` routes and `/api/jev-ask`) answer there but have no source in this repository yet, so they are documented here to match what the worker actually serves.
+
 
 CORS is open (`access-control-allow-origin: *`) so the static site can read it
 straight from the browser. Responses are cached at the edge and in KV; the
@@ -68,8 +83,9 @@ football briefing" and "Daily morning briefing" apart.
 When two entries merge, the one carrying a runnable prompt wins, every origin is
 recorded on `origins[]`, and any description/story the other one had is kept.
 
-Current split: **185 with prompts** (field guide) + **97 description-only**
-(crowd feed), **20 merged across sources** → **282 cases**.
+Current split: **633 with prompts** + **1378 description-only**, **137 merged
+across sources** → **2011 cases** (by origin: field-guide 588,
+musecases.netlify.app 790, jev-guide 50, community 720).
 
 ## Sources
 
@@ -128,7 +144,7 @@ worker/
   wrangler.jsonc        config: KV binding, cron schedule
   src/index.js          routes + cron handler
   src/sync.js           source fetching, merge, KV read/write
-  src/data/field-guide.js   bundled 185 field-guide cases
+  src/data/field-guide.js   bundled 588 field-guide cases
 ```
 
 The static page keeps its own bundled copy of the field guide
