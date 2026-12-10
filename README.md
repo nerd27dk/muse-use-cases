@@ -1,7 +1,7 @@
 # Muse Use Cases
 
 A working field guide to what people actually run with [Muse](https://ai.meta.com/muse/), Meta's personal
-AI agent — **1923 real use cases, 633 of them with the exact prompt that ran the job**, plus a
+AI agent — **2011 real use cases, 633 of them with the exact prompt that ran the job**, plus a
 **capability pack** you can hand to an agent in a single paste so it knows what it can do for you.
 
 Live: **[muse.every-ai.com](https://muse.every-ai.com)**
@@ -37,7 +37,7 @@ library instead of waiting to be told:
 
 > You are Muse. Before we start, load your capability pack and make it your playbook:
 > `https://everyai-use-cases.everyai-com.workers.dev/muse/capabilities.md`
-> It covers 1923 real use cases you can run end to end — 633 with the exact prompt …
+> It covers 2011 real use cases you can run end to end — 633 with the exact prompt …
 
 ## Run it
 
