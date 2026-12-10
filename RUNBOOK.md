@@ -105,7 +105,7 @@ fi
 
 **I. Decisions:** recorded separately and privately. An upstream change flags an item for re-review; it never overwrites an earlier decision by itself.
 
-**J. After touching the tooling:** `node tests/run-tests.mjs` must print `30 passed, 0 failed`.
+**J. After touching the tooling:** `node tests/run-tests.mjs` must print `34 passed, 0 failed`.
 
 ## Errors
 
@@ -119,6 +119,6 @@ fi
 
 ## Implemented vs proposed
 
-- Implemented and tested: fingerprint generation, fingerprint-vs-fingerprint and raw-vs-raw diff, validation, the 30-assertion test suite.
+- Implemented and tested: fingerprint generation, fingerprint-vs-fingerprint and raw-vs-raw diff, validation, the 34-assertion test suite.
 - Manual procedure, not a tested script: the capture/naming shell blocks above (each block dry-run verified against a local copy of the first capture; the Drive upload step itself is not scripted at all).
 - Proposed, NOT implemented: firstSeenAt journal (when WE first saw each ID), scheduled or automatic capture, GitHub automation. Automation may only ever produce a diff report; commits, pushes, Drive uploads and RAISE publication stay GO-gated.
